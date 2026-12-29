@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas · Research workspace</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#203933;background:#f6f7f2;font:15px/1.55 system-ui,sans-serif}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:16px 5%;border-bottom:1px solid #dce1d9;background:white}.logo{display:flex;align-items:center;gap:10px;font-size:23px;letter-spacing:-1px}.pill,small,.tag{font-size:12px;color:#536962}.pill{background:#e7f5e9;padding:6px 12px;border-radius:20px;color:#146047}main{max-width:1160px;margin:42px auto;padding:0 24px}h1,h2,p{margin:0}h1{font:normal clamp(36px,5vw,56px)/1.1 Georgia;letter-spacing:-2px;margin:8px 0 24px}h2{font-size:17px;letter-spacing:-.4px}.tag{letter-spacing:1.7px;font-weight:bold;color:#477569}section,aside{background:white;border:1px solid #dce2da;border-radius:16px;padding:23px;min-width:0}section:first-of-type{box-shadow:0 5px 14px #20393306}textarea{width:100%;font:19px/1.5 system-ui;resize:vertical;border:0;color:#213e36;min-height:82px}button,input,summary{font:inherit;cursor:pointer}button{border:1px solid #dce2da;border-radius:9px;padding:10px 16px;color:inherit;background:white;font-size:14px;font-weight:550}button:hover{background:#edf4ee}button:disabled{opacity:.55}button.primary{background:#115943;color:white;border-color:#115943}.primary:hover{background:#0b4433}summary{font-size:14px;font-weight:550}input[type=number]{width:92px;padding:6px;border:1px solid #ccd7ce;border-radius:6px}label{font-size:13px;display:flex;gap:7px;align-items:center}#options{padding:18px 0;border-top:1px solid #eee;margin-top:12px}.examples{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:15px 0 28px}.examples button{font-weight:400;background:transparent;border-radius:30px;padding:5px 12px;font-size:13px}.examples button:hover{background:#fff}.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:18px;align-items:start}#answer{white-space:pre-line;font:20px/1.55 Georgia;margin:20px 0;overflow-wrap:anywhere}#answer:empty{display:none}.muted,#gap{font-size:14px;color:#62756f;margin:14px 0}#gap{color:#96501f}#metrics{margin-top:18px;border-top:1px solid #e2e8df;padding-top:16px;font-size:13px;color:#436559}#trace div{border-left:1px solid #c9d8cc;padding:0 0 16px 18px;margin-left:5px;position:relative;font-size:13px;overflow-wrap:anywhere}#trace div:before{content:'';position:absolute;left:-5px;top:6px;width:9px;height:9px;border-radius:100%;background:#47836e}#trace div:last-child{padding-bottom:0}#trace,#sources{margin-top:18px}#sources details{padding:12px;background:#f4f7f2;border-radius:8px;margin-top:7px;font-size:14px;overflow-wrap:anywhere}footer{margin:26px 0;color:#5a7066;font-size:13px}a{color:#11604b}#comparison{margin-top:18px;white-space:pre-line;overflow-wrap:anywhere}
+@media(max-width:720px){.grid{display:block}aside{margin-top:14px}main{margin:25px auto;padding:0 12px}section,aside{padding:16px}button{padding:9px 11px}textarea{font-size:16px}}
+
+[hidden]{display:none!important}
+dialog{border:1px solid #cbdcd5;color:inherit;border-radius:20px;padding:30px;width:min(420px,94vw);box-shadow:0 16px 60px #15352e26}
+dialog::backdrop{background:#132f2a77;backdrop-filter:blur(4px)}
+dialog label{display:block;font-weight:600;margin:15px 0}
+dialog input,#search,#code{font:inherit;font-weight:400;cursor:text;padding:11px;border-radius:9px;border:1px solid #cbd8d2;width:100%;margin:5px 0}
+dialog button.primary{width:100%;margin:12px 0 6px}
+.link{background:none;border:0;color:#196850}
+#warning,#authError{color:#a2381a;font-size:14px;overflow-wrap:anywhere}
+#shell{max-width:1480px;margin:auto}
+#shell.signed{display:grid;grid-template-columns:258px minmax(0,1fr)}
+#shell.signed main{width:100%;padding:0 3.5%}
+#rail{border-right:1px solid #d8e2d9;background:#edf1eb;min-height:calc(100vh - 78px);padding:26px 16px}
+#rail .primary{width:100%;margin-bottom:20px}
+#list{max-height:65vh;overflow:auto}
+#list button{display:block;text-align:left;background:transparent;border:0;width:100%;margin:5px 0;padding:12px;overflow-wrap:anywhere}
+#list button:hover,#list .selected{background:white;box-shadow:0 1px 4px #1232}
+#list small{display:block;margin-top:5px;font-weight:400}
+#chatTitle{overflow-wrap:anywhere;flex:1;min-width:145px}
+#chatbar{margin:0 0 20px}
+#earlier details{background:white;border:1px solid #dae3da;padding:14px 18px;margin-bottom:10px;border-radius:13px;overflow-wrap:anywhere}
+#earlier p{white-space:pre-line;padding:12px 0}
+#earlier summary{display:flex;gap:10px;align-items:center}
+#earlier summary:before{content:'+';color:#258365;font-size:20px}
+#earlier details[open]>summary:before{content:'−'}
+#earlier a{display:block}
+#authTitle{font:32px Georgia;margin:15px 0}
+#account{font-size:14px;overflow-wrap:anywhere}
+#rail .tag{display:block;margin:4px 0 8px}
+#identity{gap:6px}
+@media(max-width:970px){#shell.signed{display:block}#rail{min-height:auto;padding:12px 4%;border-bottom:1px solid #dae4d9}#list{max-height:185px}#rail .primary{margin:0 0 10px}header{padding:10px 4%}#identity{gap:5px}.signed main{margin-top:20px}}
+</style>
+<header><strong class="logo"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#154d40" rx="10"/><g stroke="#d3f4bd" fill="none" stroke-width="1.6"><path d="M6 27L18 7l12 20M10 21h16M13 27l5-9 5 9"/></g></svg>Atlas</strong><nav id="identity"><span class="pill" id="mode">● Sample mode</span><strong id="account"></strong><button id="signin">Sign in</button><button id="signup" class="primary">Create account</button><button id="logout" hidden>Sign out</button></nav></header>
+<dialog id="auth"><form id="credentials">
+<div class="row"><span class="tag">ATLAS / PRIVATE HISTORY</span><button class="link" type="button" id="close" aria-label="Close">✕</button></div>
+<h2 id="authTitle">Sign in</h2><p id="hint" class="muted"></p>
+<label>Username<input id="username" autocomplete="username" pattern="[a-zA-Z0-9_]{3,32}" required title="3–32 letters, numbers or underscores"></label>
+<label>Password<input id="password" type="password" minlength="12" maxlength="128" required autocomplete="current-password"></label>
+<small>Use 3–32 letters, numbers or underscores for your username and at least 12 characters for your password.</small>
+<p id="authError" role="alert"></p><button class="primary" id="submitAuth">Sign in</button>
+<button type="button" class="link" id="switchAuth"></button></form></dialog>
+<div id="shell"><div id="rail" hidden>
+<button class="primary" id="newChat">＋ New chat</button>
+<span class="tag">Your conversations</span><input id="search" type="search" aria-label="Search chat titles" placeholder="Search titles…">
+<div id="list"></div></div>
+<main><div class="tag">AGENTIC RAG &nbsp; / &nbsp; RESEARCH WORKSPACE</div>
+<h1 id="heading">What do you want to find out?</h1>
+<p id="warning" role="alert"></p><div id="chatbar" class="row" hidden><h2 id="chatTitle"></h2><button id="rename">Rename</button><button id="delete">Delete chat</button></div>
+<div id="earlier"></div>
+<section>
+<textarea placeholder="Ask a research question…" id="q" aria-label="Research question" maxlength="600">Which project powers the library and what is its budget?</textarea>
+<details><summary>Sources &amp; limits</summary><div id="options" class="row">
+<label>Steps <input id="steps" type="number" value="8" min="1" max="16"></label>
+<label>Tokens <input id="tokens" type="number" value="6000" min="64" max="30000"></label>
+<label>USD per run <input id="dollars" type="number" value="0.10" min="0" max="5" step=".01"></label>
+<label><input id="ai" type="checkbox" disabled><span id="provider">Gemini</span></label><label><input id="live" type="checkbox" disabled>Tavily web</label>
+<label>Cloud access code <input id="code" type="password" autocomplete="off" maxlength="256" placeholder="Only for live research"></label><strong id="keys"></strong><small id="files"></small><small>The sample dataset is public. Signed-in research is saved to your account. The owner can enable live tools with a separate access code. Never enter provider API keys here. The selected model receives questions and selected evidence. Tavily receives web queries. Use Web: at the start to force a live search. Estimates use configured rates, even on free tiers. Each baseline has a separate allowance.</small></div></details>
+<nav style="margin-top:15px"><small id="tools">Documents · SQLite · Sample bulletins</small><div><button id="compare" disabled>Run baseline</button> <button class="primary" id="go">Research &nbsp; →</button></div></nav>
+</section>
+<div class="examples"><small>Try a question</small><button>Water project funding</button><button>Shuttle award</button><button>Library loans</button></div>
+<div class="grid"><section><div class="row"><h2>Research answer</h2><span id="count" class="pill">Ready</span></div>
+<p id="status" class="muted" role="status">Run a question to see the answer and inspect its sources.</p>
+<div id="answer"></div><div id="gap"></div><div id="sources"></div><div id="metrics" hidden></div>
+<div id="comparison" hidden></div></section>
+<aside><h2>Agent trace</h2><div id="trace"><p class="muted">The plan, searches, evidence checks and retries will appear here.</p></div></aside></div>
+<footer><span id="saving">Guest mode · Sign in to save future research</span> <span>Sample mode uses extractive answers</span></footer></main></div>
+<script>
+const el=id=>document.getElementById(id), set=(id,s)=>el(id).textContent=s
+function add(parent,tag,value){const a=document.createElement(tag);a.textContent=value;parent.append(a);return a}
+const samples=['Which project supplies the greenhouse and what is its funding?','Which project launched an electric shuttle and what award did it win?','How long are printed books borrowed for?']
+document.querySelectorAll('.examples button').forEach((b,i)=>b.onclick=()=>{el('q').value=samples[i];el('q').focus()})
+fetch('/status').then(r=>r.json()).then(s=>{for(const k of ['live','ai'])el(k).disabled=!s[k];set('provider',s.gemini||!s.ai?'Gemini':'OpenAI');set('keys',s.locked?'Sample mode only. Cloud access is not configured.':'Gemini key '+(s.gemini?'detected':'missing')+' · Tavily key '+(s.live?'detected':'missing')+' · Keys verified only on use');set('files','Indexed on each run · '+s.files.join(', '))})
+for(const k of ['live','ai'])el(k).onchange=()=>{set('mode',el('live').checked||el('ai').checked?'● Cloud selected':'● Sample mode');set('tools','Documents · SQLite · '+(el('live').checked?'Live web':'Sample bulletins'))}
+let last,agent,person=null,chat=null,items=[],registering=false,busy=false
+async function api(path,method='GET',data){
+ const r=await fetch(path,{method,headers:{'Content-Type':'application/json'},body:data?JSON.stringify(data):undefined})
+ const value=await r.json()
+ if(!r.ok)throw Error(value.detail||'Request failed')
+ return value
+}
+function signForm(create){
+ registering=create
+ set('authTitle',create?'Create your account':'Welcome back')
+ set('hint',create?'Save research across devices. Keep your password safe. There is no email recovery.':'Sign in to reopen your research and sources.')
+ set('submitAuth',create?'Create account':'Sign in')
+ set('switchAuth',create?'Already registered? Sign in':'New to Atlas? Create account')
+ set('authError','')
+ el('password').autocomplete=create?'new-password':'current-password'
+ el('password').value=''
+ if(!el('auth').open)el('auth').showModal()
+}
+el('signin').onclick=()=>signForm(false)
+el('signup').onclick=()=>signForm(true)
+el('close').onclick=()=>el('auth').close()
+el('switchAuth').onclick=()=>signForm(!registering)
+el('auth').onclose=()=>el('credentials').reset()
+el('credentials').onsubmit=async e=>{
+ e.preventDefault()
+ el('submitAuth').disabled=true
+ try{
+  await api('/auth/'+(registering?'register':'login'),'POST',{username:el('username').value,password:el('password').value})
+  location.reload()
+ }catch(err){set('authError',err.message)}finally{el('submitAuth').disabled=false}
+}
+el('logout').onclick=async()=>{try{await api('/logout','POST');location.reload()}catch(e){set('warning',e.message)}}
+function showList(){
+ set('list','')
+ for(const c of items.filter(c=>c.title.toLowerCase().includes(el('search').value.toLowerCase()))){
+  const b=add(el('list'),'button',c.title)
+  add(b,'small',new Date(c.updated).toLocaleString())
+  b.classList.toggle('selected',c.id===chat?.id)
+  b.onclick=()=>openChat(c.id)
+ }
+ if(!el('list').childElementCount)add(el('list'),'p',items.length?'No matching chats':'Your first question starts a saved chat.').className='muted'
+}
+el('search').oninput=showList
+async function reloadList(){items=await api('/chats');showList()}
+function clearResult(){
+ last=null;agent=null
+ for(const id of ['answer','sources','gap','metrics','trace','comparison'])set(id,'')
+ el('metrics').hidden=el('comparison').hidden=el('compare').disabled=true
+ set('count','Ready');set('status','Ask a question to see the evidence.')
+}
+function timeline(){
+ el('chatbar').hidden=!chat
+ el('heading').hidden=!!chat
+ set('chatTitle',chat?.title||'');set('earlier','')
+ if(chat){
+  chat.turns.slice(0,-1).forEach((t,i)=>{
+   const d=add(el('earlier'),'details','')
+   add(d,'summary',(i+1)+' · '+t.question)
+   add(d,'p',t.result.answer)
+   for(const [n,s] of t.result.sources.entries()){
+    let link=add(d,s.kind==='Web'?'a':'div','['+(n+1)+'] '+s.title)
+    if(s.kind==='Web'){link.href=s.title;link.target='_blank';link.rel='noopener noreferrer'}
+    add(d,'small',s.text)
+   }
+   add(d,'p',t.result.trace.map(x=>x.join(' · ')).join('\n'))
+   add(d,'small',stats(t.result))
+  })
+ }
+ showList()
+}
+async function openChat(id){
+ if(busy)return
+ busy=true;el('go').disabled=true
+ try{
+  const selected=await api('/chats/'+id)
+  if(selected.owner!==person.id){location.reload();return}
+  chat=selected;clearResult();timeline()
+  const t=chat.turns.at(-1)
+  el('q').value=''
+  showAnswer(t.result,t.question)
+  set('warning','')
+ }catch(e){set('warning',e.message)}finally{busy=false;el('go').disabled=false}
+}
+el('newChat').onclick=()=>{
+ if(busy)return
+ chat=null;clearResult();timeline();el('q').value='';el('q').focus();set('warning','')
+}
+el('rename').onclick=async()=>{
+ if(busy||!chat)return
+ const title=prompt('New chat title',chat.title)?.trim()
+ if(!title)return
+ try{await api('/chats/'+chat.id,'PATCH',{title});chat.title=title;timeline();await reloadList()}catch(e){set('warning',e.message)}
+}
+el('delete').onclick=async()=>{
+ if(busy||!chat||!confirm('Permanently delete this chat and all its questions?'))return
+ try{await api('/chats/'+chat.id,'DELETE');el('newChat').click();await reloadList()}catch(e){set('warning',e.message)}
+}
+async function init(){
+ el('go').disabled=true
+ try{
+  person=(await api('/me')).user
+  if(person){
+   set('account','@'+person.name);el('signin').hidden=el('signup').hidden=true
+   el('logout').hidden=el('rail').hidden=false
+   el('shell').classList.add('signed')
+   set('saving','Private history · Research saved automatically')
+   await reloadList()
+  }
+  el('go').disabled=false
+ }catch(e){set('warning','Cannot load session. Check the server and refresh.')}
+}
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+init()
+function stats(r){return r.steps+' steps  ·  '+r.retries+' retries  ·  '+r.tokens+' token units  ·  $'+r.cost.toFixed(5)+' est.  ·  '+r.ms+' ms'}
+function showAnswer(r,question){
+ set('status',question+(r.trace.some(x=>x[0].includes('unavailable')||x[0]==='Limit')?' · Check Agent trace for provider errors or limits.':''))
+ set('count',r.sources.length+' sources');set('answer',r.answer)
+ if(r.gaps.length)set('gap','Unresolved · '+r.gaps.join(' / '))
+ r.sources.forEach((s,i)=>{let d=add(el('sources'),'details','');add(d,'summary','['+(i+1)+'] '+s.kind+' · '+s.title);add(d,'p',s.text);if(s.kind==='Web'){let a=add(d,'a','Open source');a.href=s.title;a.target='_blank';a.rel='noopener noreferrer'}})
+ for(const [label,detail] of r.trace){let item=add(el('trace'),'div','');add(item,'strong',label);add(item,'p',detail)}
+ el('metrics').hidden=false;set('metrics',stats(r))
+}
+async function run(base){
+ if(busy)return
+ const data=base?last:{question:el('q').value,steps:+el('steps').value,tokens:+el('tokens').value,dollars:+el('dollars').value,ai:el('ai').checked,live:el('live').checked}
+ if((data.live||data.ai)&&data.dollars<=0){set('status','Set a positive USD limit in Sources & limits to enable provider calls.');return}
+ if(!base){last=null;for(const id of ['answer','gap','sources','trace','metrics'])set(id,'');el('metrics').hidden=true;el('comparison').hidden=true;set('count','Searching')}
+ busy=true;el('go').disabled=el('compare').disabled=true;set('status',base?'Running single-pass retrieval…':'Checking evidence…')
+ try{
+ const res=await fetch('/ask?baseline='+base,{method:'POST',headers:{'Content-Type':'application/json','X-Atlas-User':person?String(person.id):'guest',...(chat?{'X-Atlas-Chat':chat.id}:{}),...((data.ai||data.live)?{'X-Atlas-Code':el('code').value.trim()}:{})},body:JSON.stringify(data)})
+ if(!res.ok){const err=await res.json().catch(()=>({}));throw Error(typeof err.detail==='string'?err.detail:'Check the question, limits and server status.')}
+ const r=await res.json()
+ if(base){el('comparison').hidden=false;set('comparison','');add(el('comparison'),'h2','Single-pass baseline');add(el('comparison'),'p',r.answer);add(el('comparison'),'small',stats(r)+'\nAgent extra cost $'+(agent.cost-r.cost).toFixed(5));return}
+ last=data;agent=r;showAnswer(r,data.question)
+ if(person&&r.chat_id){
+  el('q').value=''
+  try{chat=await api('/chats/'+r.chat_id);timeline();await reloadList()}catch(e){set('warning','Saved. Refresh to load the conversation.')}
+ }
+ }catch(e){set('status',e.message);if(!base)set('count','Try again')}finally{busy=false;el('go').disabled=false;el('compare').disabled=!last}
+}
+el('go').onclick=()=>run(false);el('compare').onclick=()=>run(true)
+el('q').onkeydown=e=>{if(e.key==='Enter'&&e.ctrlKey)el('go').click()}
+</script></html>
